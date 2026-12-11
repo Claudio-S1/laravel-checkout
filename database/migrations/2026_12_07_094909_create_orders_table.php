@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('orders', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('cart_id')->nullable()->constrained()->nullOnDelete();
+            $table->string('status')->default('pending');
+            $table->string('coupon_code')->nullable();
+            $table->unsignedInteger('discount_cents')->default(0);
+            $table->unsignedInteger('net_cents');
+            $table->unsignedInteger('vat_cents');
+            $table->unsignedInteger('total_cents');
+            $table->string('paypal_order_id')->nullable()->unique();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('orders');
+    }
+};
